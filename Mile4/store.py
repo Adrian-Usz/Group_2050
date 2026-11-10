@@ -3,6 +3,7 @@ from order import Order
 from order_queue import OrderQueue
 from stack import Stack
 from algorithms import *
+from hash_mapping import HashMapping
 
 class Store:
     """Represents a store which manages all the products and customers"""
@@ -14,6 +15,7 @@ class Store:
         self.orderqueue = OrderQueue()
         self.order_history = Stack()
         self.ordercounter = 0
+        self.hashmapping = HashMapping()
 
     def add_product(self, product):
         """Adds a product if the ID does not already exist"""
@@ -21,13 +23,13 @@ class Store:
             if (self.products[i].get_id() == product.get_id()):
                 return False
         self.products.append(product)
+        self.hashmapping.put(product.get_id(), product)
         return True
     
     def find_product(self, product_id):
         """Return the product if the ID exists, given the ID, or None if the ID is not found"""
-        for i in range(len(self.products)):
-            if (self.products[i].get_id() == product_id):
-                return self.products[i]
+        if self.hashmapping.__contains__(product_id):
+            return self.hashmapping.get(product_id)
         return None
                  
     def add_customer(self, customer):
@@ -102,3 +104,15 @@ class Store:
     def calculate_change(self, coins: list[int], amount: int) -> int:
         """finds fewest coins to give change"""
         return fewest_coins(coins, amount)
+
+    def merge_sort_products(self) -> None:
+        """insertion sorts products"""
+        merge_sort(self.products)
+
+    def quick_sort_products(self) -> None:
+        """insertion sorts products"""
+        quick_sort(self.products)
+
+    def quick_select_product(self, k: int) -> None:
+        """quick selects k smallest product"""
+        return quick_select(self.products, k)
