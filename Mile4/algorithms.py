@@ -132,7 +132,7 @@ def partition(products, left, right):
 def quick_select(products, k):
     """quick selects products"""
     if k < 1 or k > len(products):
-        raise ValueError("k not valid")
+        return None
     return _quickselect(products, k, 0, len(products))
 
 def _quickselect(products, k, left, right):
