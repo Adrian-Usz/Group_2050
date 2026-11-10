@@ -1,1 +1,11 @@
 complexity
+merge_sort (worst case)			O(nlogn)
+quick_sort (average case)		O(nlogn)
+quick_sort (worst case)			O(n^2)
+quick_select (average case)		O(n)
+quick_select (worst case)		O(n^2)
+HashMapping.put (average case)		O(1)
+HashMapping.get (average case)		O(1)
+HashMapping.get (worst case)		O(n)
+HashMapping.rehash			O(n)
+Store.find_product (worst case)		O(n)
