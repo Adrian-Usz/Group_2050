@@ -8,9 +8,11 @@ class HashMapping:
         self._L = [[] for i in range(size)]
 
     def _find_bucket(self, key):
+        """returns hash for key"""
         return (hash(key) % self._size)
 
     def put(self, key, value):
+        """puts new key value pair into hash mapping"""
         if self.__contains__(key):
             buck = self._find_bucket(key)
             for entry in self._L[buck]:
@@ -26,6 +28,7 @@ class HashMapping:
             self.rehash(2*self._size)
 
     def get(self, key):
+        """returns associated value for a given key"""
         if not self.__contains__(key):
             raise KeyError("Key not found")
         buck = self._find_bucket(key)
@@ -34,6 +37,7 @@ class HashMapping:
                 return entry.value
 
     def __contains__(self, key):
+        """returns true if hash mapping contains key, false if not"""
         buck = self._find_bucket(key)
         for entry in self._L[buck]:
             if entry.key == key:
@@ -41,9 +45,11 @@ class HashMapping:
         return False
         
     def __len__(self):
+        """returns length of hash mapping"""
         return self._len
 
     def rehash(self, new_buckets):
+        """rehashes hash mapping"""
         self._size = new_buckets
         new_buck = [[] for i in range(new_buckets)]
         for bucket in self._L:

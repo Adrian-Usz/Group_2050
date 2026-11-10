@@ -106,13 +106,13 @@ class Store:
         return fewest_coins(coins, amount)
 
     def merge_sort_products(self) -> None:
-        """insertion sorts products"""
+        """merge sorts products"""
         merge_sort(self.products)
 
     def quick_sort_products(self) -> None:
-        """insertion sorts products"""
+        """quick sorts products"""
         quick_sort(self.products)
 
-    def quick_select_product(self, k: int) -> None:
+    def quick_select_product(self, k: int) -> Product:
         """quick selects k smallest product"""
         return quick_select(self.products, k)

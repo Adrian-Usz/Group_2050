@@ -80,6 +80,7 @@ def store_binary_search(products, product_id) -> int:
         return store_binary_search(products[median + 1:], product_id)
 
 def merge_sort(products)->None:
+    """merge sorts products"""
     if len(products) < 2:
         return None
     mid = len(products) // 2
@@ -90,6 +91,7 @@ def merge_sort(products)->None:
     merge(A, B, products)
 
 def merge(A, B, products):
+    """helper function for merge sort"""
     i = 0
     j = 0
     while i < len(A) and j < len(B):
@@ -99,9 +101,10 @@ def merge(A, B, products):
         else:
             products[i+j] = B[j]
             j += 1
-    products[i+j] = A[i:] + B[j:]
+    products[i+j:] = A[i:] + B[j:]
 
 def quick_sort(products, left = 0, right = None):
+    """quick sorts products"""
     if right is None:
         right = len(products)
     if right - left > 1:
@@ -110,6 +113,7 @@ def quick_sort(products, left = 0, right = None):
         quick_sort(products, mid+1, right)
 
 def partition(products, left, right):
+    """helper function for quick sort and quick select"""
     pivot = right - 1
     i = left
     j = pivot - 1
@@ -126,9 +130,13 @@ def partition(products, left, right):
     return pivot
 
 def quick_select(products, k):
+    """quick selects products"""
+    if k < 1 or k > len(products):
+        raise ValueError("k not valid")
     return _quickselect(products, k, 0, len(products))
 
 def _quickselect(products, k, left, right):
+    """helper function for quick select"""
     pivot = partition(products, left, right)
     if k <= pivot:
         return _quickselect(products, k, left, pivot)
