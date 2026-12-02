@@ -11,6 +11,8 @@ from stack import Stack
 from store import Store
 from algorithms import *
 from hash_mapping import HashMapping
+from bst import BSTNode
+from priority_queue import *
 
 class Test(unittest.TestCase):
     def test_bst(self):

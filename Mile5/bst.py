@@ -1,11 +1,13 @@
 class BSTNode:
     def __init__(self, key, value):
+        '''initializes bst node'''
         self.key = key
-        self.value = [value]
+        self.value = list(value) if isinstance(value, list) else [value]
         self.left = None
         self.right = None
         self.weight = 1
     def get(self, key):
+        ''''returns node for given key'''
         if self.key == key:
             return self
         if self.key > key:
@@ -16,8 +18,12 @@ class BSTNode:
                 return self.right.get(key)
         raise KeyError("key not in tree")
     def put(self, key, value, parent = None):
+        '''adds node to tree for given key'''
         if self.key == key:
-            self.value.append(value)
+            if isinstance(value, list):
+                self.value.extend(value)
+            else:
+                self.value.append(value)
         elif self.key > key:
             if self.left is not None:
                 self.left.put(key, value, parent = self)
@@ -29,18 +35,20 @@ class BSTNode:
             else:
                 self.right = BSTNode(key, value)
         left_w, right_w = self.update_weight()
-        if (max(left_w, right_w) + 1) / (min(left_w, right_w)+1) >= 4:
+        if (max(left_w, right_w) + 1) / (min(left_w, right_w) + 1) >= 4:
             if left_w > right_w:
                 return self.rotate_right(parent)
             else:
                 return self.rotate_left(parent)
         return self
     def update_weight(self):
+        '''updates weights'''
         left_w = self.left.weight if self.left is not None else 0
         right_w = self.right.weight if self.right is not None else 0
         self.weight = left_w + right_w + 1
         return left_w, right_w
     def floor(self, key):
+        '''returns floor of node'''
         if self.key == key:
             return self
         elif self.key > key:
@@ -55,6 +63,7 @@ class BSTNode:
             else:
                 return self
     def ceil(self, key):
+        '''returns ceil of node'''
         if self.key == key:
             return self
         elif self.key < key:
@@ -69,11 +78,14 @@ class BSTNode:
             else:
                 return self
     def _swapwith(self, other):
+        '''swaps two nodes'''
         self.key, other.key = other.key, self.key
         self.value, other.value = other.value, self.value
     def maxnode(self):
+        '''returns max node at or below given node'''
         return self.right.maxnode() if self.right else self
     def remove(self, key):
+        '''removes node from tree'''
         if key == self.key:
             if self.left is None:
                 return self.right
@@ -89,6 +101,7 @@ class BSTNode:
             raise KeyError("key not found")
         return self    
     def rotate_left(self, parent):
+        '''rotates tree left'''
         old, new = self, self.right
         old.right = new.left
         new.left = old
@@ -100,8 +113,9 @@ class BSTNode:
                 parent.left = new
             else:
                 parent.right = new
-            return new
+        return new
     def rotate_right(self, parent):
+        '''rotates tree right'''
         old, new = self, self.left
         old.left = new.right
         new.right = old

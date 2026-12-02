@@ -18,8 +18,9 @@ class Store:
         self.order_history = Stack()
         self.ordercounter = 0
         self.hashmapping = HashMapping()
-        self.price_bst = BSTNode()
+        self.price_bst = None
         self.priority_queue = HeapPriorityQueue()
+        self.rush_ids = set()
 
     def add_product(self, product):
         """Adds a product if the ID does not already exist"""
@@ -28,7 +29,10 @@ class Store:
                 return False
         self.products.append(product)
         self.hashmapping.put(product.get_id(), product)
-        self.price_bst.put(product.price, product)
+        if self.price_bst is None:
+            self.price_bst = BSTNode(product.price, product)
+        else:
+            self.price_bst = self.price_bst.put(product.price, product)
         return True
     
     def find_product(self, product_id):
@@ -77,6 +81,8 @@ class Store:
     
     def process_next_order(self) -> Order | None:
         order = self.orderqueue.dequeue()
+        while order is not None and order.get_id() in self.rush_ids:
+            order = self.orderqueue.dequeue()
         if order is None:
             return None
         order.set_status("PROCESSING")
@@ -123,27 +129,31 @@ class Store:
         return quick_select(self.products, k)
 
     def find_product_at_or_below_price(self, price):
+        '''returns product at or below price'''
         if self.price_bst.floor(price):
-            return self.price_bst.floor(price).value(0)
+            return self.price_bst.floor(price).value[0]
         else:
             return None
 
     def find_product_at_or_above_price(self, price):
+        '''returns product at or above price'''
         if self.price_bst.ceil(price):
-            return self.price_bst.ceil(price).value(0)
+            return self.price_bst.ceil(price).value[0]
         else:
             return None
 
     def add_priority_order(self, order_id, priority):
-        known_order = False
-        corr_order = None
-        for elem in self.orders:
-            if elem._order_id == order_id:
-                known_order = True
-                corr_order = elem
-        if (priority not in {1, 2, 3}) or (known_order == False):
+        '''adds order to the priority queue'''
+        if priority not in {1, 2, 3}:
             return False
-        self.priority_queue.insert(corr_order, priority)
+        order = self.find_order(order_id)
+        if order is None:
+            return False
+        else:
+            self.priority_queue.insert(order, priority)
+            self.rush_ids.add(order_id)
+            return True
 
     def process_priority_order(self):
-        return self.priority_queue.find_min()
+        '''processes order in the priority queue'''
+        return self.priority_queue.remove_min()

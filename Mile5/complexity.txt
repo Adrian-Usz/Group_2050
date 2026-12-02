@@ -1,11 +1,11 @@
 complexity
-BSTNode.get
-BSTNode.put
-BSTNode.floor
-BSTNode.ceil
-BSTNode.remove
-BSTNode.rotate_left
-BSTNode.rotate_right
-HeapPriorityQueue.insert
-HeapPriorityQueue.find_min
-HeapPriorityQueue.remove_min
+BSTNode.get O(logn)
+BSTNode.put O(logn)
+BSTNode.floor O(logn)
+BSTNode.ceil O(logn)
+BSTNode.remove O(logn)
+BSTNode.rotate_left O(1)
+BSTNode.rotate_right O(1)
+HeapPriorityQueue.insert O(logn)
+HeapPriorityQueue.find_min O(1)
+HeapPriorityQueue.remove_min O(logn)
