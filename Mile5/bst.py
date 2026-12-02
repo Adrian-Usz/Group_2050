@@ -1,7 +1,7 @@
 class BSTNode:
     def __init__(self, key, value):
         self.key = key
-        self.value = value
+        self.value = [value]
         self.left = None
         self.right = None
         self.weight = 1
@@ -17,8 +17,7 @@ class BSTNode:
         raise KeyError("key not in tree")
     def put(self, key, value, parent = None):
         if self.key == key:
-            for prod in value:
-                self.value.append(prod)
+            self.value.append(value)
         elif self.key > key:
             if self.left is not None:
                 self.left.put(key, value, parent = self)

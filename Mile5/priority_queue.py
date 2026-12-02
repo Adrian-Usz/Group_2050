@@ -35,8 +35,12 @@ class HeapPriorityQueue:
         self._entries.append(PriorityEntry(item, priority))
         self._upheap(len(self._entries) - 1)
     def find_min(self):
+        if self.is_empty:
+            return None
         return self._entries[0].item
     def remove_min(self):
+        if self.is_empty:
+            return None
         item = self._entries[0].item
         self._entries[0] = self._entries[-1]
         self._entries.pop()

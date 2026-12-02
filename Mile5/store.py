@@ -4,6 +4,8 @@ from order_queue import OrderQueue
 from stack import Stack
 from algorithms import *
 from hash_mapping import HashMapping
+from bst import BSTNode
+from priority_queue import *
 
 class Store:
     """Represents a store which manages all the products and customers"""
@@ -16,6 +18,8 @@ class Store:
         self.order_history = Stack()
         self.ordercounter = 0
         self.hashmapping = HashMapping()
+        self.price_bst = BSTNode()
+        self.priority_queue = HeapPriorityQueue()
 
     def add_product(self, product):
         """Adds a product if the ID does not already exist"""
@@ -24,6 +28,7 @@ class Store:
                 return False
         self.products.append(product)
         self.hashmapping.put(product.get_id(), product)
+        self.price_bst.put(product.price, product)
         return True
     
     def find_product(self, product_id):
@@ -116,3 +121,29 @@ class Store:
     def quick_select_product(self, k: int) -> Product:
         """quick selects k smallest product"""
         return quick_select(self.products, k)
+
+    def find_product_at_or_below_price(self, price):
+        if self.price_bst.floor(price):
+            return self.price_bst.floor(price).value(0)
+        else:
+            return None
+
+    def find_product_at_or_above_price(self, price):
+        if self.price_bst.ceil(price):
+            return self.price_bst.ceil(price).value(0)
+        else:
+            return None
+
+    def add_priority_order(self, order_id, priority):
+        known_order = False
+        corr_order = None
+        for elem in self.orders:
+            if elem._order_id == order_id:
+                known_order = True
+                corr_order = elem
+        if (priority not in {1, 2, 3}) or (known_order == False):
+            return False
+        self.priority_queue.insert(corr_order, priority)
+
+    def process_priority_order(self):
+        return self.priority_queue.find_min()
